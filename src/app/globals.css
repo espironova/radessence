@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #f8f3ea;
+  --color-cream: #efe6d6;
+  --color-linen: #e4d8c3;
+  --color-forest: #143d27;
+  --color-forest-deep: #0c2a1a;
+  --color-leaf: #2f7a3e;
+  --color-gold: #c39a3a;
+  --color-gold-soft: #e2c98a;
+  --color-gold-ink: #85611a;
+  --color-ink: #1d2a22;
+  --color-muted: #586559;
+
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-mark: var(--font-cinzel), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-gold-soft);
+  color: var(--color-forest-deep);
+}
+
+/* Thin gold rule with a centred diamond, echoing the label. */
+.gold-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-gold);
+}
+.gold-rule::before,
+.gold-rule::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, var(--color-gold) 30%, var(--color-gold) 70%, transparent);
+}
+
+.eyebrow {
+  font-family: var(--font-mark);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--color-gold-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
