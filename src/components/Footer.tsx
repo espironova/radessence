@@ -27,7 +27,7 @@ export function Footer() {
           <p className="eyebrow !text-gold-soft">Radessence</p>
           <ul className="mt-4 space-y-2 text-sm">
             <li><Link href="/about" className="hover:text-ivory">Our story</Link></li>
-            <li><Link href="/#ritual" className="hover:text-ivory">The ritual</Link></li>
+            <li><Link href="/#routine" className="hover:text-ivory">The Refined Routine</Link></li>
             <li><Link href="/#ordering" className="hover:text-ivory">How ordering works</Link></li>
             <li><Link href="/partners" className="hover:text-ivory">Become a stockist</Link></li>
           </ul>

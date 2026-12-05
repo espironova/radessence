@@ -60,9 +60,9 @@ body {
   outline-offset: 3px;
 }
 
-/* Warms product photos shot on grey, pink or white backdrops so they sit on ivory. */
+/* Warms product photos shot on grey, pink or white backdrops so they sit on ivory.
+   The element must be positioned (relative/absolute) via utilities. */
 .warm-photo {
-  position: relative;
   isolation: isolate;
 }
 .warm-photo img {

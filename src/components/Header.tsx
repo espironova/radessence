@@ -6,7 +6,7 @@ import { Logo } from "./Logo";
 
 const nav = [
   { href: "/shop", label: "Shop" },
-  { href: "/#ritual", label: "The Ritual" },
+  { href: "/#routine", label: "The Routine" },
   { href: "/about", label: "Our Story" },
   { href: "/partners", label: "Stockists" },
 ];

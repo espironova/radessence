@@ -8,17 +8,12 @@ import { QuickAdd } from "./AddToCart";
 
 const DURATION_MS = 6500;
 
-type Slide = { kind: "brand" } | { kind: "product"; product: Product; short: string; kicker: string; lead: string; accent: string; tail: string };
+type Slide = (typeof heroSlides)[number] & { product: Product };
 
-const slides: Slide[] = [
-  { kind: "brand" },
-  ...heroSlides.flatMap((s) => {
-    const product = getProduct(s.slug);
-    return product ? [{ kind: "product" as const, product, ...s }] : [];
-  }),
-];
-
-const tabLabel = (s: Slide) => (s.kind === "brand" ? "The Collection" : s.short);
+const slides: Slide[] = heroSlides.flatMap((s) => {
+  const product = getProduct(s.slug);
+  return product ? [{ ...s, product }] : [];
+});
 
 export function HeroCarousel() {
   const [index, setIndex] = useState(0);
@@ -52,34 +47,14 @@ export function HeroCarousel() {
         if (Math.abs(dx) > 50) (dx < 0 ? next : prev)();
       }}
     >
-      {/* Atmosphere: warm gold glow and a faint clover watermark. */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_45%,rgba(195,154,58,0.22),transparent_55%),radial-gradient(ellipse_at_10%_110%,rgba(47,122,62,0.35),transparent_50%)]" />
-      <Image aria-hidden src="/brand/clover.png" alt="" width={236} height={186} className="pointer-events-none absolute -left-24 top-10 w-[34rem] opacity-[0.04] grayscale" />
-      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent" />
-
       <div className="grid">
-        {slides.map((slide, i) => {
-          const active = i === index;
-          return (
-            <div
-              key={i}
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${i + 1} of ${slides.length}`}
-              aria-hidden={!active}
-              inert={!active}
-              className={`col-start-1 row-start-1 transition-opacity duration-1000 ease-out ${active ? "opacity-100" : "pointer-events-none opacity-0"}`}
-            >
-              <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-40 pt-10 md:min-h-[min(calc(100svh-6.5rem),820px)] md:grid-cols-[1.05fr_1fr] md:gap-16 md:pb-32 md:pt-16">
-                {slide.kind === "brand" ? <BrandSlide active={active} /> : <ProductSlide slide={slide} active={active} />}
-              </div>
-            </div>
-          );
-        })}
+        {slides.map((slide, i) => (
+          <SlideView key={slide.slug} slide={slide} index={i} active={i === index} />
+        ))}
       </div>
 
       {/* Controls */}
-      <div className="absolute inset-x-0 bottom-0 border-t border-gold/25 bg-forest-deep/60 backdrop-blur-sm">
+      <div className="absolute inset-x-0 bottom-0 z-20 border-t border-gold/25 bg-forest-deep/70 backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl items-center gap-5 px-5 py-4">
           <p className="font-mark text-sm tracking-[0.2em] text-gold-soft tabular-nums">
             {String(index + 1).padStart(2, "0")}
@@ -90,19 +65,18 @@ export function HeroCarousel() {
             <ArrowButton dir="prev" onClick={prev} />
             <ArrowButton dir="next" onClick={next} />
           </div>
-
-          <div className="ml-auto flex flex-1 items-center justify-end gap-2 md:gap-6">
+          <div className="ml-auto flex flex-1 items-center justify-end gap-3 md:max-w-xl md:gap-6">
             {slides.map((s, i) => (
               <button
-                key={i}
+                key={s.slug}
                 type="button"
                 onClick={() => go(i)}
-                aria-label={`Show slide ${i + 1}: ${tabLabel(s)}`}
+                aria-label={`Show slide ${i + 1}: ${s.product.name}`}
                 aria-current={i === index}
-                className="group relative flex-1 py-2 text-left md:max-w-36"
+                className="group relative flex-1 py-2 text-left"
               >
-                <span className={`hidden text-xs tracking-wide transition md:block ${i === index ? "text-ivory" : "text-ivory/50 group-hover:text-ivory/80"}`}>
-                  {tabLabel(s)}
+                <span className={`hidden text-xs tracking-wide transition sm:block ${i === index ? "text-ivory" : "text-ivory/50 group-hover:text-ivory/80"}`}>
+                  {s.short}
                 </span>
                 <span className="mt-2 block h-[2px] overflow-hidden rounded-full bg-ivory/15">
                   {i === index && (
@@ -124,94 +98,61 @@ export function HeroCarousel() {
   );
 }
 
-function BrandSlide({ active }: { active: boolean }) {
-  return (
-    <>
-      <div className={active ? "hero-rise" : ""}>
-        <p className="eyebrow !text-gold-soft">Kenyan skincare · First collection</p>
-        <h1 className="mt-5 font-display text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
-          Beauty, <em className="text-gold-soft">thoughtfully</em> refined.
-        </h1>
-        <div className="gold-rule mt-7 max-w-56 text-[10px]">◆</div>
-        <p className="mt-7 max-w-md text-lg leading-relaxed text-ivory/75">
-          Caring for your skin should feel special, without costing a fortune. Six essentials, from cleanser to lip balm.
-        </p>
-        <div className="mt-9 flex flex-wrap gap-3">
-          <Link href="/shop" className="rounded-full bg-gold px-7 py-3.5 text-sm font-medium tracking-wide text-forest-deep transition hover:bg-gold-soft">
-            Shop the collection
-          </Link>
-          <Link href="/#ritual" className="rounded-full border border-ivory/30 px-7 py-3.5 text-sm text-ivory transition hover:border-gold-soft hover:text-gold-soft">
-            Discover the ritual
-          </Link>
-        </div>
-      </div>
-      <div className="relative mx-auto flex w-full max-w-lg items-end justify-center gap-3 sm:gap-5">
-        <Arch src="/products/illumine-serum.jpg" className="w-[28%] translate-y-6" active={active} delay={150} />
-        <Arch src="/products/elixir-serum.jpg" className="w-[40%]" active={active} priority />
-        <Arch src="/products/moisturiser.jpg" className="w-[28%] translate-y-6" active={active} delay={300} />
-      </div>
-    </>
-  );
-}
-
-function ProductSlide({ slide, active }: { slide: Extract<Slide, { kind: "product" }>; active: boolean }) {
+function SlideView({ slide, index, active }: { slide: Slide; index: number; active: boolean }) {
   const p = slide.product;
-  return (
-    <>
-      <div className={`order-2 md:order-1 ${active ? "hero-rise" : ""}`}>
-        <p className="eyebrow !text-gold-soft">
-          Step {p.step} · {slide.kicker}
-        </p>
-        <h2 className="mt-5 font-display text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
-          {slide.lead} <em className="text-gold-soft">{slide.accent}</em> {slide.tail}
-        </h2>
-        <div className="gold-rule mt-7 max-w-56 text-[10px]">◆</div>
-        <p className="mt-6 font-display text-2xl text-ivory">{p.name}</p>
-        <p className="mt-1 text-sm uppercase tracking-[0.16em] text-ivory/60">
-          {p.size} · {formatKES(p.price)}
-        </p>
-        <p className="mt-5 max-w-md leading-relaxed text-ivory/75">{p.summary}</p>
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <QuickAdd slug={p.slug} name={p.name} tone="dark" />
-          <Link href={`/products/${p.slug}`} className="rounded-full border border-ivory/30 px-7 py-3.5 text-sm text-ivory transition hover:border-gold-soft hover:text-gold-soft">
-            Discover
-          </Link>
-        </div>
-      </div>
-      <div className="order-1 mx-auto w-full max-w-[16rem] sm:max-w-xs md:order-2 md:max-w-sm">
-        <Arch src={p.image} alt={`${p.name}, ${p.size}`} className="w-full" active={active} />
-      </div>
-    </>
-  );
-}
+  const Heading = index === 0 ? "h1" : "h2";
 
-function Arch({
-  src,
-  alt = "",
-  className = "",
-  active,
-  priority,
-  delay = 0,
-}: {
-  src: string;
-  alt?: string;
-  className?: string;
-  active: boolean;
-  priority?: boolean;
-  delay?: number;
-}) {
   return (
-    <div className={`rounded-t-full border border-gold/50 p-1.5 sm:p-2 ${className}`}>
-      <div className="warm-photo relative aspect-[3/4] overflow-hidden rounded-t-full bg-cream">
+    <div
+      role="group"
+      aria-roledescription="slide"
+      aria-label={`${index + 1} of ${slides.length}: ${p.name}`}
+      aria-hidden={!active}
+      inert={!active}
+      className={`relative col-start-1 row-start-1 transition-opacity duration-1000 ease-out md:h-[min(calc(100svh-6.5rem),820px)] md:min-h-[620px] ${
+        active ? "z-10 opacity-100" : "pointer-events-none opacity-0"
+      }`}
+    >
+      {/* Product image: full width on mobile, right ~two-thirds edge to edge on desktop. */}
+      <div className={`warm-photo relative aspect-square w-full overflow-hidden ${slide.fit === "contain" ? "bg-white" : ""} sm:aspect-[4/3] md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-[64%]`}>
         <Image
-          src={src}
-          alt={alt}
+          src={p.image}
+          alt={`${p.name}, ${p.size}`}
           fill
-          priority={priority}
-          sizes="(min-width: 768px) 28vw, 60vw"
-          style={{ transitionDelay: `${delay}ms` }}
-          className={`object-cover transition-transform duration-[7000ms] ease-out ${active ? "scale-100" : "scale-110"}`}
+          priority={index === 0}
+          sizes="(min-width: 768px) 64vw, 100vw"
+          className={`${slide.fit === "contain" ? "object-contain p-10 md:py-28 md:pl-[24%] md:pr-12" : "object-cover md:object-[center_72%]"} transition-transform duration-[8000ms] ease-out ${active ? "scale-100" : "scale-110"}`}
         />
+        {/* Blend into the green: from the left on desktop, from the bottom on mobile. */}
+        <div aria-hidden className="absolute inset-0 z-[1] bg-gradient-to-t from-forest-deep via-forest-deep/10 to-transparent md:bg-gradient-to-r md:from-forest-deep md:via-forest-deep/5 md:via-30% md:to-transparent" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 z-[1] hidden h-40 bg-gradient-to-t from-forest-deep/80 to-transparent md:block" />
+        {/* Gold frame */}
+        <div aria-hidden className="absolute inset-5 z-[2] hidden rounded-t-[12rem] border border-gold/50 md:left-[22%] md:block md:bottom-24" />
+      </div>
+
+      {/* Copy */}
+      <div className="relative z-10 mx-auto -mt-10 flex max-w-6xl px-5 pb-36 md:mt-0 md:h-full md:items-center md:pb-24">
+        <div className={`max-w-lg ${active ? "hero-rise" : ""}`}>
+          <p className="eyebrow !text-gold-soft">{slide.kicker}</p>
+          <Heading className="mt-5 font-display text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
+            {slide.lead} <em className="text-gold-soft">{slide.accent}</em> {slide.tail}
+          </Heading>
+          <div className="gold-rule mt-7 max-w-56 text-[10px]">◆</div>
+          <p className="mt-6 font-display text-2xl text-ivory">{p.name}</p>
+          <p className="mt-1 text-sm uppercase tracking-[0.16em] text-ivory/60">
+            {p.size} · {formatKES(p.price)}
+          </p>
+          <p className="mt-5 max-w-md leading-relaxed text-ivory/80">{slide.body ?? p.summary}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <QuickAdd slug={p.slug} name={p.name} tone="dark" />
+            <Link
+              href={`/products/${p.slug}`}
+              className="rounded-full border border-ivory/30 px-7 py-3.5 text-sm text-ivory transition hover:border-gold-soft hover:text-gold-soft"
+            >
+              Discover
+            </Link>
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -153,11 +153,17 @@ export function formatKES(amount: number) {
   return `KES ${amount.toLocaleString("en-KE")}`;
 }
 
-/** Hero carousel: product slides in display order. Headlines stay within label claims. */
-export const heroSlides: { slug: string; short: string; kicker: string; lead: string; accent: string; tail: string }[] = [
-  { slug: "elixir-5-in-1-serum", short: "Elixir", kicker: "Signature serum", lead: "One golden drop,", accent: "five", tail: "benefits." },
+/** Hero carousel: three product slides in display order. Headlines stay within label claims. */
+export const heroSlides: { slug: string; short: string; kicker: string; lead: string; accent: string; tail: string; body?: string; /** "contain" for tightly cropped photos */ fit?: "cover" | "contain" }[] = [
+  {
+    slug: "elixir-5-in-1-serum",
+    short: "Elixir",
+    kicker: "Kenyan skincare · Signature serum",
+    lead: "Beauty,",
+    accent: "thoughtfully",
+    tail: "refined.",
+    body: "Caring for your skin should feel special, without costing a fortune. Meet Elixir, our 5-in-1 signature serum.",
+  },
   { slug: "illumine-radiance-serum", short: "Illumine", kicker: "Radiance serum", lead: "Radiance,", accent: "thoughtfully", tail: "bottled." },
-  { slug: "radessence-moisturiser", short: "Moisturiser", kicker: "Moisturiser", lead: "Deep hydration,", accent: "every", tail: "day." },
-  { slug: "hydra-infusion-toner", short: "Hydra Infusion", kicker: "Hydrating toner", lead: "Hydration,", accent: "infused.", tail: "" },
-  { slug: "gentle-face-cleanser", short: "Cleanser", kicker: "Gentle cleanser", lead: "Every ritual", accent: "begins", tail: "gently." },
+  { slug: "radessence-moisturiser", short: "Moisturiser", kicker: "Moisturiser", lead: "Deep hydration,", accent: "every", tail: "day.", fit: "contain" },
 ];

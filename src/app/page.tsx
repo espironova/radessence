@@ -23,32 +23,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Ritual */}
-      <section id="ritual" className="mx-auto max-w-6xl scroll-mt-32 px-5 py-24">
-        <SectionHeading eyebrow="The Radessence ritual" title="Five steps. Every day." center />
-        <ol className="mt-16 grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-5">
-          {routine.map((r) => {
-            const p = getProduct(r.slug)!;
-            return (
-              <li key={r.step} className="text-center">
-                <Link href={`/products/${p.slug}`} className="group block">
-                  <div className="mx-auto rounded-t-full border border-gold/50 p-1.5">
-                    <div className="warm-photo relative aspect-[3/4] overflow-hidden rounded-t-full bg-cream">
-                      <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 200px, 45vw" className="object-cover transition duration-700 group-hover:scale-105" />
-                    </div>
-                  </div>
-                  <p className="mt-5 font-mark text-xs tracking-[0.2em] text-gold-ink">Step {r.step}</p>
-                  <h3 className="mt-1 font-display text-2xl text-forest">{r.title}</h3>
-                  <p className="mx-auto mt-1 max-w-[14rem] text-sm text-muted">{r.text}</p>
-                </Link>
-              </li>
-            );
-          })}
-        </ol>
-      </section>
-
       {/* Collection */}
-      <section className="border-y border-gold/30 bg-cream/70">
+      <section>
         <div className="mx-auto max-w-6xl px-5 py-24">
           <div className="flex items-end justify-between gap-4">
             <SectionHeading eyebrow="The collection" title="Our first essentials" />
@@ -61,6 +37,32 @@ export default function Home() {
               <ProductCard key={p.slug} product={p} />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* The Refined Routine */}
+      <section id="routine" className="scroll-mt-32 border-y border-gold/30 bg-cream/70">
+        <div className="mx-auto max-w-6xl px-5 py-24">
+          <SectionHeading eyebrow="The Refined Routine" title="Five steps. Every day." center />
+          <ol className="mt-16 grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-5">
+            {routine.map((r) => {
+              const p = getProduct(r.slug)!;
+              return (
+                <li key={r.step} className="text-center">
+                  <Link href={`/products/${p.slug}`} className="group block">
+                    <div className="mx-auto rounded-t-full border border-gold/50 p-1.5">
+                      <div className="warm-photo relative aspect-[3/4] overflow-hidden rounded-t-full bg-cream">
+                        <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 200px, 45vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                      </div>
+                    </div>
+                    <p className="mt-5 font-mark text-xs tracking-[0.2em] text-gold-ink">Step {r.step}</p>
+                    <h3 className="mt-1 font-display text-2xl text-forest">{r.title}</h3>
+                    <p className="mx-auto mt-1 max-w-[14rem] text-sm text-muted">{r.text}</p>
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </section>
 

@@ -27,7 +27,7 @@ export function CartView() {
     return (
       <div className="mt-12 rounded-[2rem] bg-cream/60 px-6 py-16 text-center">
         <p className="font-display text-3xl text-forest">Your cart is empty.</p>
-        <p className="mt-2 text-muted">Start with the essentials and build your ritual.</p>
+        <p className="mt-2 text-muted">Start with the essentials and build your routine.</p>
         <Link href="/shop" className="mt-8 inline-block rounded-full bg-forest px-7 py-3.5 text-sm text-ivory hover:bg-forest-deep">
           Shop the collection
         </Link>

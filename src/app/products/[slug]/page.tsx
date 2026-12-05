@@ -90,8 +90,8 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
       {pairs.length > 0 && (
         <section className="mx-auto max-w-6xl px-5 pt-24">
-          <p className="eyebrow">Complete the ritual</p>
-          <h2 className="mt-3 font-display text-4xl text-forest">Pairs beautifully with</h2>
+          <p className="eyebrow">Complete your routine</p>
+          <h2 className="mt-3 font-display text-4xl text-forest">Layer it with</h2>
           <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {pairs.map((p) => (
               <ProductCard key={p.slug} product={p} />
