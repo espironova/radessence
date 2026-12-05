@@ -106,7 +106,7 @@ export default function Home() {
           <h2 className="mt-3 max-w-xl font-display text-4xl sm:text-5xl">Simple, personal, on WhatsApp.</h2>
           <ol className="mt-10 grid gap-8 sm:grid-cols-3">
             {[
-              ["Fill your bag", "Choose your products and quantities here on the site. No account needed."],
+              ["Fill your cart", "Choose your products and quantities here on the site. No account needed."],
               ["Send on WhatsApp", "Your order is written out for you. Just tap send and we'll reply."],
               ["We confirm & deliver", "We confirm the total and delivery fee, you pay, and your order is on its way."],
             ].map(([t, d], i) => (

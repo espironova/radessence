@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useBag } from "@/lib/bag-store";
+import { useCart } from "@/lib/cart-store";
 import { Logo } from "./Logo";
 
 const nav = [
@@ -12,7 +12,7 @@ const nav = [
 ];
 
 export function Header() {
-  const lines = useBag();
+  const lines = useCart();
   const count = lines.reduce((n, l) => n + l.qty, 0);
 
   return (
@@ -34,11 +34,11 @@ export function Header() {
           ))}
         </nav>
         <Link
-          href="/bag"
+          href="/cart"
           className="relative flex items-center gap-2 rounded-full border border-forest/20 px-4 py-2 text-sm text-forest transition hover:border-forest"
         >
-          <BagIcon />
-          <span>Bag</span>
+          <CartIcon />
+          <span>Cart</span>
           {count > 0 && (
             <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-forest px-1.5 text-[11px] font-medium text-ivory">
               {count}
@@ -57,11 +57,12 @@ export function Header() {
   );
 }
 
-function BagIcon() {
+function CartIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
-      <path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z" />
-      <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2" />
+      <circle cx="9.5" cy="19.5" r="1.2" />
+      <circle cx="17" cy="19.5" r="1.2" />
     </svg>
   );
 }

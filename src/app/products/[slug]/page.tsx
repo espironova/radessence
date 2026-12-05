@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AddToBag } from "@/components/AddToBag";
+import { AddToCart } from "@/components/AddToCart";
 import { ProductCard } from "@/components/ProductCard";
 import { categories, formatKES, getProduct, products } from "@/lib/products";
 import { site } from "@/lib/site";
@@ -62,7 +62,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           </ul>
 
           <div className="mt-8">
-            <AddToBag slug={product.slug} />
+            <AddToCart slug={product.slug} />
           </div>
 
           <div className="mt-6 grid grid-cols-2 gap-3 text-sm text-muted">

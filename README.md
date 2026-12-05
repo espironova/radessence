@@ -2,7 +2,7 @@
 
 Next.js 16 (App Router, Cache Components) + Tailwind CSS v4. Built by EspiraNova.
 
-Customers fill a bag on the site and send the order on WhatsApp. There are no accounts, no online payment and no database.
+Customers fill a cart on the site and send the order on WhatsApp. There are no accounts, no online payment and no database.
 
 ## Run
 
@@ -18,11 +18,11 @@ npm run dev                  # http://localhost:3000
 | --- | --- |
 | Products, prices, copy, routine steps | `src/lib/products.ts` |
 | WhatsApp number, email, socials, delivery copy | `src/lib/site.ts` + `.env.local` |
-| Bag (saved in the browser's localStorage) | `src/lib/bag-store.ts` |
-| WhatsApp order message | `buildMessage` in `src/components/BagView.tsx` |
+| Cart (saved in the browser's localStorage) | `src/lib/cart-store.ts` |
+| WhatsApp order message | `buildMessage` in `src/components/CartView.tsx` |
 | Brand colours and fonts | `src/app/globals.css`, `src/app/layout.tsx` |
 
-Pages: `/`, `/shop`, `/products/[slug]`, `/bag`, `/about`, `/partners` (stockist enquiry, also sent on WhatsApp).
+Pages: `/`, `/shop`, `/products/[slug]`, `/cart`, `/about`, `/partners` (stockist enquiry, also sent on WhatsApp).
 
 ## Waiting on the client
 

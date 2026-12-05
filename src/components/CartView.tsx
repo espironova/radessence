@@ -3,14 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { bag, useBag } from "@/lib/bag-store";
+import { cart, useCart } from "@/lib/cart-store";
 import { formatKES, getProduct, type Product } from "@/lib/products";
 import { whatsappLink } from "@/lib/site";
 
 type Line = { product: Product; qty: number };
 
-export function BagView() {
-  const raw = useBag();
+export function CartView() {
+  const raw = useCart();
   const lines: Line[] = raw.flatMap((l) => {
     const product = getProduct(l.slug);
     return product ? [{ product, qty: l.qty }] : [];
@@ -26,7 +26,7 @@ export function BagView() {
   if (lines.length === 0) {
     return (
       <div className="mt-12 rounded-[2rem] bg-cream/60 px-6 py-16 text-center">
-        <p className="font-display text-3xl text-forest">Your bag is empty.</p>
+        <p className="font-display text-3xl text-forest">Your cart is empty.</p>
         <p className="mt-2 text-muted">Start with the essentials and build your ritual.</p>
         <Link href="/shop" className="mt-8 inline-block rounded-full bg-forest px-7 py-3.5 text-sm text-ivory hover:bg-forest-deep">
           Shop the collection
@@ -58,11 +58,11 @@ export function BagView() {
               </div>
               <div className="mt-auto flex items-center gap-4 pt-3">
                 <div className="flex items-center rounded-full border border-forest/25 text-sm">
-                  <button type="button" className="h-9 w-9" onClick={() => bag.setQty(p.slug, qty - 1)} aria-label={`Decrease ${p.name}`}>−</button>
+                  <button type="button" className="h-9 w-9" onClick={() => cart.setQty(p.slug, qty - 1)} aria-label={`Decrease ${p.name}`}>−</button>
                   <span className="w-6 text-center tabular-nums">{qty}</span>
-                  <button type="button" className="h-9 w-9" onClick={() => bag.setQty(p.slug, qty + 1)} aria-label={`Increase ${p.name}`}>+</button>
+                  <button type="button" className="h-9 w-9" onClick={() => cart.setQty(p.slug, qty + 1)} aria-label={`Increase ${p.name}`}>+</button>
                 </div>
-                <button type="button" onClick={() => bag.setQty(p.slug, 0)} className="text-sm text-muted underline underline-offset-4 hover:text-ink">
+                <button type="button" onClick={() => cart.setQty(p.slug, 0)} className="text-sm text-muted underline underline-offset-4 hover:text-ink">
                   Remove
                 </button>
               </div>

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { formatKES, type Product } from "@/lib/products";
-import { QuickAdd } from "./AddToBag";
+import { QuickAdd } from "./AddToCart";
 
 export function ProductCard({ product }: { product: Product }) {
   const href = `/products/${product.slug}`;

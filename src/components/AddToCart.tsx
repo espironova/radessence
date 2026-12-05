@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { bag } from "@/lib/bag-store";
+import { cart } from "@/lib/cart-store";
 
 function useFlash() {
   const [on, setOn] = useState(false);
@@ -21,10 +21,10 @@ export function QuickAdd({ slug, name }: { slug: string; name: string }) {
     <button
       type="button"
       onClick={() => {
-        bag.add(slug);
+        cart.add(slug);
         flash();
       }}
-      aria-label={`Add ${name} to bag`}
+      aria-label={`Add ${name} to cart`}
       className="rounded-full border border-forest px-4 py-1.5 text-sm text-forest transition hover:bg-forest hover:text-ivory"
     >
       <span aria-live="polite">{added ? "Added ✓" : "Add"}</span>
@@ -33,7 +33,7 @@ export function QuickAdd({ slug, name }: { slug: string; name: string }) {
 }
 
 /** Quantity stepper + add button for the product page. */
-export function AddToBag({ slug }: { slug: string }) {
+export function AddToCart({ slug }: { slug: string }) {
   const [qty, setQty] = useState(1);
   const [added, flash] = useFlash();
 
@@ -64,18 +64,18 @@ export function AddToBag({ slug }: { slug: string }) {
         <button
           type="button"
           onClick={() => {
-            bag.add(slug, qty);
+            cart.add(slug, qty);
             flash();
           }}
           className="h-12 flex-1 rounded-full bg-forest px-8 text-sm font-medium tracking-wide text-ivory transition hover:bg-forest-deep"
         >
-          {added ? "Added to bag ✓" : "Add to bag"}
+          {added ? "Added to cart ✓" : "Add to cart"}
         </button>
       </div>
       {added && (
         <p className="text-sm text-muted">
-          <Link href="/bag" className="text-gold-ink underline underline-offset-4">
-            View bag and order on WhatsApp →
+          <Link href="/cart" className="text-gold-ink underline underline-offset-4">
+            View cart and order on WhatsApp →
           </Link>
         </p>
       )}

@@ -12,7 +12,7 @@ export default function ShopPage() {
       <p className="eyebrow">Shop</p>
       <h1 className="mt-3 font-display text-5xl text-forest sm:text-6xl">The collection</h1>
       <p className="mt-4 max-w-xl text-muted">
-        Six essentials, from cleansing to lip care. Add what you need to your bag and send your order on WhatsApp.
+        Six essentials, from cleansing to lip care. Add what you need to your cart and send your order on WhatsApp.
       </p>
       <ShopGrid />
     </section>
