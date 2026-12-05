@@ -33,7 +33,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
   return (
     <>
       <section className="mx-auto grid max-w-6xl gap-10 px-5 pt-8 md:grid-cols-2 md:gap-16 md:pt-12">
-        <div className="relative aspect-square overflow-hidden rounded-[2rem] bg-cream md:sticky md:top-32 md:self-start">
+        <div className="warm-photo relative aspect-square overflow-hidden rounded-[2rem] bg-cream ring-1 ring-gold/30 md:sticky md:top-32 md:self-start">
           <Image src={product.image} alt={`${product.name}, ${product.size}`} fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
         </div>
 

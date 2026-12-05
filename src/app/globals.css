@@ -59,3 +59,43 @@ body {
   outline: 2px solid var(--color-gold);
   outline-offset: 3px;
 }
+
+/* Warms product photos shot on grey, pink or white backdrops so they sit on ivory. */
+.warm-photo {
+  position: relative;
+  isolation: isolate;
+}
+.warm-photo img {
+  filter: sepia(0.1) saturate(1.04);
+}
+.warm-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #f4e4c4;
+  mix-blend-mode: multiply;
+  opacity: 0.28;
+}
+
+/* Carousel progress line, which also drives autoplay via animationend. */
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.hero-progress {
+  transform-origin: left;
+  animation: hero-progress var(--hero-duration, 6500ms) linear forwards;
+}
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-rise {
+  animation: hero-rise 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-progress { animation: none; transform: scaleX(0); }
+  .hero-rise { animation: none; }
+  html { scroll-behavior: auto; }
+}

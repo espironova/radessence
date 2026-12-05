@@ -15,8 +15,12 @@ function useFlash() {
 }
 
 /** Small button for product cards. */
-export function QuickAdd({ slug, name }: { slug: string; name: string }) {
+export function QuickAdd({ slug, name, tone = "light" }: { slug: string; name: string; tone?: "light" | "dark" }) {
   const [added, flash] = useFlash();
+  const styles =
+    tone === "dark"
+      ? "bg-gold px-7 py-3.5 font-medium tracking-wide text-forest-deep hover:bg-gold-soft"
+      : "border border-forest px-4 py-1.5 text-forest hover:border-gold hover:bg-forest hover:text-ivory";
   return (
     <button
       type="button"
@@ -25,9 +29,9 @@ export function QuickAdd({ slug, name }: { slug: string; name: string }) {
         flash();
       }}
       aria-label={`Add ${name} to cart`}
-      className="rounded-full border border-forest px-4 py-1.5 text-sm text-forest transition hover:bg-forest hover:text-ivory"
+      className={`rounded-full text-sm transition ${styles}`}
     >
-      <span aria-live="polite">{added ? "Added ✓" : "Add"}</span>
+      <span aria-live="polite">{added ? "Added ✓" : tone === "dark" ? "Add to cart" : "Add"}</span>
     </button>
   );
 }

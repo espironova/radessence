@@ -16,9 +16,9 @@ export function Header() {
   const count = lines.reduce((n, l) => n + l.qty, 0);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-linen/80 bg-ivory/90 backdrop-blur">
-      <div className="bg-forest px-4 py-2 text-center text-xs tracking-wide text-ivory">
-        Order on WhatsApp · Delivery across Kenya · Pay on confirmation
+    <header className="sticky top-0 z-40 border-b border-gold/30 bg-ivory/90 backdrop-blur">
+      <div className="bg-forest-deep px-4 py-2 text-center text-xs tracking-[0.12em] text-gold-soft">
+        Order on WhatsApp · Delivery across Kenya<span className="hidden sm:inline"> · Pay on confirmation</span>
       </div>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-4">
         <Logo />
@@ -35,7 +35,7 @@ export function Header() {
         </nav>
         <Link
           href="/cart"
-          className="relative flex items-center gap-2 rounded-full border border-forest/20 px-4 py-2 text-sm text-forest transition hover:border-forest"
+          className="relative flex items-center gap-2 rounded-full border border-gold/60 px-4 py-2 text-sm text-forest transition hover:border-forest"
         >
           <CartIcon />
           <span>Cart</span>

@@ -7,7 +7,7 @@ export function ProductCard({ product }: { product: Product }) {
   const href = `/products/${product.slug}`;
   return (
     <article className="group flex flex-col">
-      <Link href={href} className="relative block aspect-square overflow-hidden rounded-2xl bg-cream">
+      <Link href={href} className="warm-photo relative block aspect-square overflow-hidden rounded-2xl bg-cream ring-1 ring-gold/30">
         <Image
           src={product.image}
           alt={`${product.name}, ${product.size}`}
@@ -16,7 +16,7 @@ export function ProductCard({ product }: { product: Product }) {
           className="object-cover transition duration-700 group-hover:scale-[1.03]"
         />
         {product.badge && (
-          <span className="absolute left-3 top-3 rounded-full bg-ivory/90 px-3 py-1 text-[11px] uppercase tracking-[0.14em] text-forest">
+          <span className="absolute left-3 top-3 z-10 rounded-full border border-gold/40 bg-ivory/90 px-3 py-1 text-[11px] uppercase tracking-[0.14em] text-forest">
             {product.badge}
           </span>
         )}

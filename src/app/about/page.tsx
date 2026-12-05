@@ -25,7 +25,7 @@ export default function AboutPage() {
 
       <section className="mx-auto mt-16 grid max-w-6xl gap-4 px-5 sm:grid-cols-3">
         {["/products/gentle-face-cleanser.jpg", "/products/moisturiser.jpg", "/products/lip-balm.jpg"].map((src) => (
-          <div key={src} className="relative aspect-square overflow-hidden rounded-[2rem] bg-cream">
+          <div key={src} className="warm-photo relative aspect-square overflow-hidden rounded-[2rem] bg-cream ring-1 ring-gold/30">
             <Image src={src} alt="" fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover" />
           </div>
         ))}

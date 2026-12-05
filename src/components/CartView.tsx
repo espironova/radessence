@@ -43,7 +43,7 @@ export function CartView() {
       <ul className="divide-y divide-linen border-y border-linen">
         {lines.map(({ product: p, qty }) => (
           <li key={p.slug} className="flex gap-4 py-5">
-            <Link href={`/products/${p.slug}`} className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-cream">
+            <Link href={`/products/${p.slug}`} className="warm-photo relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-cream ring-1 ring-gold/30">
               <Image src={p.image} alt={p.name} fill sizes="96px" className="object-cover" />
             </Link>
             <div className="flex flex-1 flex-col">
