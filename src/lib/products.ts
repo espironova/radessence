@@ -153,8 +153,24 @@ export function formatKES(amount: number) {
   return `KES ${amount.toLocaleString("en-KE")}`;
 }
 
-/** Hero carousel: three product slides in display order. Headlines stay within label claims. */
-export const heroSlides: { slug: string; short: string; kicker: string; lead: string; accent: string; tail: string; body?: string; /** "contain" for tightly cropped photos */ fit?: "cover" | "contain" }[] = [
+/** Hero ("The Golden Drop"): three product slides in display order. Headlines stay within label claims. */
+export type HeroSlide = {
+  slug: string;
+  short: string;
+  kicker: string;
+  lead: string;
+  accent: string;
+  tail: string;
+  body?: string;
+  /** Transparent product cut-out and its pixel size. */
+  cutout: { src: string; width: number; height: number };
+  /** Product height as a share of the stage (bottles tall, jars shorter). */
+  scale: number;
+  /** Slide background and glow, so each ripple reveals a new atmosphere. */
+  tone: { bg: string; ivory: string; glow: string };
+};
+
+export const heroSlides: HeroSlide[] = [
   {
     slug: "elixir-5-in-1-serum",
     short: "Elixir",
@@ -163,7 +179,30 @@ export const heroSlides: { slug: string; short: string; kicker: string; lead: st
     accent: "thoughtfully",
     tail: "refined.",
     body: "Caring for your skin should feel special, without costing a fortune. Meet Elixir, our 5-in-1 signature serum.",
+    cutout: { src: "/products/cutouts/elixir.png", width: 356, height: 1064 },
+    scale: 0.92,
+    tone: { bg: "#0c2a1a", ivory: "#f8f1e3", glow: "rgba(214,168,62,0.30)" },
   },
-  { slug: "illumine-radiance-serum", short: "Illumine", kicker: "Radiance serum", lead: "Radiance,", accent: "thoughtfully", tail: "bottled." },
-  { slug: "radessence-moisturiser", short: "Moisturiser", kicker: "Moisturiser", lead: "Deep hydration,", accent: "every", tail: "day.", fit: "contain" },
+  {
+    slug: "illumine-radiance-serum",
+    short: "Illumine",
+    kicker: "Radiance serum",
+    lead: "Radiance,",
+    accent: "thoughtfully",
+    tail: "bottled.",
+    cutout: { src: "/products/cutouts/illumine.png", width: 362, height: 1058 },
+    scale: 0.92,
+    tone: { bg: "#0e3020", ivory: "#faf3e6", glow: "rgba(226,190,100,0.30)" },
+  },
+  {
+    slug: "radessence-moisturiser",
+    short: "Moisturiser",
+    kicker: "Moisturiser",
+    lead: "Deep hydration,",
+    accent: "every",
+    tail: "day.",
+    cutout: { src: "/products/cutouts/moisturiser.png", width: 1055, height: 907 },
+    scale: 0.42,
+    tone: { bg: "#113624", ivory: "#f6eee0", glow: "rgba(214,180,110,0.26)" },
+  },
 ];
